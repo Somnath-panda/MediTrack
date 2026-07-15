@@ -208,15 +208,18 @@ const DashboardLayout = ({ children, onOpenAddModal }) => {
             </button>
 
             {/* Quick add */}
-            <button
-              onClick={handleAddClick}
-              className="flex items-center space-x-1.5 bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-[0_0_20px_rgba(99,102,241,0.2)] transition hover:shadow-lg duration-150 hover:-translate-y-[0.5px]"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Add Medicine</span>
-            </button>
-
-            <span className="h-4 border-r border-[#181a25]" />
+            {location.pathname !== '/medicines' && (
+              <>
+                <button
+                  onClick={handleAddClick}
+                  className="flex items-center space-x-1.5 bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-[0_0_20px_rgba(99,102,241,0.2)] transition hover:shadow-lg duration-150 hover:-translate-y-[0.5px]"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Add Medicine</span>
+                </button>
+                <span className="h-4 border-r border-[#181a25]" />
+              </>
+            )}
 
             {/* Profile Avatar & Interactive Logout */}
             <div className="flex items-center space-x-3">
