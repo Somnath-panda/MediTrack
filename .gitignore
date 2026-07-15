@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (secrets)
+.env
+server/.env
+
+# Client production build outputs
+client/dist/
+
+# Local upload files
+server/uploads/*
+!server/uploads/.gitkeep
+
+# System and editor files
+.DS_Store
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #0d111a; /* Slate graphite dark background */
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium micro scrollbars styled after Slate theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #070a10;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Global selector overrides for Slate Blue / Cyan theme */
+.bg-\[\#090a0f\],
+.bg-\[\#0e1017\], 
+.bg-\[\#0c0d12\], 
+.bg-\[\#08090d\]\/60,
+.bg-\[\#0a0b0e\] {
+  background-color: #121824 !important; /* Lighter slate graphite card background */
+}
+
+.bg-gradient-to-b.from-\[\#111218\].to-\[\#0a0b0e\] {
+  background-image: linear-gradient(to bottom, #161e2e, #101726) !important;
+}
+
+.bg-\[\#141522\],
+.bg-\[\#13141f\] {
+  background-color: #182235 !important;
+}
+
+.border-\[\#1b1c28\], 
+.border-\[\#1b1d28\]\/80, 
+.border-\[\#161723\],
+.border-\[\#161722\],
+.border-\[\#202235\],
+.border-\[\#222436\],
+.border-\[\#1a1b28\],
+.border-\[\#212333\]\/85,
+.border-\[\#212333\]\/80 {
+  border-color: #1e293b !important; /* Slate-800 border */
+}
+
+.border-b.border-\[\#12131b\],
+.border-r.border-\[\#181a25\] {
+  border-color: #172233 !important;
+}
+
+/* Cyan / Ice-Blue text highlight overrides */
+.text-\[\#818cf8\], 
+.text-violet-400,
+.text-indigo-400,
+.group-hover\:text-\[\#a78bfa\]:hover,
+.group-hover\:text-indigo-400:hover {
+  color: #22d3ee !important; /* Cyan-400 */
+}
+
+.bg-violet-500\/10,
+.bg-indigo-500\/10 {
+  background-color: rgba(34, 211, 238, 0.1) !important;
+}
+
+.border-violet-500\/20,
+.border-indigo-500\/20 {
+  border-color: rgba(34, 211, 238, 0.2) !important;
+}
+
+.bg-indigo-600 {
+  background-color: #0284c7 !important; /* Sky-600 Ice Blue */
+}
+.hover\:bg-indigo-500:hover {
+  background-color: #0ea5e9 !important; /* Sky-500 */
+}
+
+/* Premium Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px rgba(14, 165, 233, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #182235 25%, #223049 50%, #182235 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Card glassmorphism & premium hovers */
+.premium-card {
+  background: rgba(22, 30, 46, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(14, 165, 233, 0.05);
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loadingBar 1.6s infinite ease-in-out;
+}
+
+
